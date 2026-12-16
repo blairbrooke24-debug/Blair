@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tap Rhythm Practice</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6ede5; color: #302124; font: 1rem/1.6 system-ui, sans-serif; }
+    main { width: min(44rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+    h1 { font-size: clamp(2.3rem, 7vw, 4rem); margin-bottom: .6rem; }
+    a { color: #713f46; }
+    form, section { background: #fffaf6; border: 1px solid #cbb1a9; border-radius: .65rem; padding: 1.25rem; margin-top: 1.25rem; }
+    .fields { display: flex; flex-wrap: wrap; gap: 1rem; }
+    label { display: grid; gap: .3rem; flex: 1 1 12rem; font-weight: 650; }
+    select, button { font: inherit; padding: .55rem .7rem; border: 1px solid #8c6b70; border-radius: .35rem; }
+    button { margin-top: 1rem; background: #713f46; color: white; cursor: pointer; }
+    button:hover { background: #542e34; }
+    :focus-visible { outline: 2px solid #713f46; outline-offset: 3px; }
+    li + li { margin-top: .6rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Project navigation"><a href="scratch.html">Back to My Dance Journey</a></nav>
+    <h1>Tap Rhythm Practice</h1>
+    <p>Practice the same tap steps with different rhythms. Pick a session length and a step set to get a timed plan.</p>
+    <form id="planner">
+      <div class="fields">
+        <label>Practice time
+          <select name="minutes">
+            <option value="10">10 minutes</option>
+            <option value="20" selected>20 minutes</option>
+            <option value="30">30 minutes</option>
+          </select>
+        </label>
+        <label>Step set
+          <select name="steps">
+            <option value="foundation">Foundations</option>
+            <option value="travel">Traveling steps</option>
+            <option value="challenge">Challenge set</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit">Build my practice plan</button>
+    </form>
+    <section aria-labelledby="plan-heading">
+      <h2 id="plan-heading">Your practice plan</h2>
+      <div id="plan" aria-live="polite"></div>
+    </section>
+  </main>
+  <script>
+    const stepSets = {
+      foundation: 'toe heels, paradiddles, and drawbacks',
+      travel: 'Cincinnatis, Eleanor Powells, and Maxie Fords',
+      challenge: 'pullbacks, Maxie Fords, and drawbacks'
+    };
+
+    const planner = document.querySelector('#planner');
+    const plan = document.querySelector('#plan');
+
+    function renderPlan() {
+      const minutes = Number(planner.elements.minutes.value);
+      const steps = stepSets[planner.elements.steps.value];
+      const unit = minutes / 10;
+      const blocks = [
+        [unit * 2, 'Warm up', 'Start with easy toe heels and get comfortable with the pulse.'],
+        [unit * 2, 'Even counts', `Practice ${steps}. Count steadily and listen for clear sounds.`],
+        [unit * 2, 'Swing feel', 'Repeat the same steps with a long-short feel. Slow down as needed to keep the sounds clear.'],
+        [unit * 2, 'Accent changes', 'Repeat the steps again. Accent the beat on one pass and the offbeat on the next.'],
+        [unit * 2, 'Put it together', 'Choose two rhythms and switch between them without stopping. Note which switch needs another pass.']
+      ];
+
+      const summary = document.createElement('p');
+      summary.textContent = `${minutes} minutes total. Step set: ${steps}.`;
+      const list = document.createElement('ol');
+
+      for (const [duration, title, instruction] of blocks) {
+        const item = document.createElement('li');
+        const heading = document.createElement('strong');
+        heading.textContent = `${duration} min · ${title}. `;
+        item.append(heading, instruction);
+        list.append(item);
+      }
+      plan.replaceChildren(summary, list);
+    }
+
+    planner.addEventListener('submit', (event) => {
+      event.preventDefault();
+      renderPlan();
+    });
+    renderPlan();
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+body {
+  margin: 0;
+  background: #f6ede5;
+  color: #302124;
+  font-family: system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.intro {
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #854750;
+  padding: 0 0 0 1rem;
+}
+
+h1, h2 {
+  font-family: Georgia, serif;
+  line-height: 1.2;
+}
+
+.practice {
+  position: relative;
+  padding: 1.25rem;
+  background: #fffaf6;
+  border: 1px solid #d2b6ab;
+  border-radius: .5rem;
+  scroll-margin-top: 1rem;
+}
+
+.steps {
+  max-width: 38rem;
+}
+
+.steps li + li {
+  margin-top: .45rem;
+}
+
+a {
+  color: #783b48;
+}
+
+.media {
+  margin-top: 2rem;
+}
+
+.media figure {
+  margin: 0 0 1rem;
+}
+
+.media img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.media iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.video {
+  aspect-ratio: 16 / 9;
+}
+
+.tableau {
+  height: 46rem;
+}
